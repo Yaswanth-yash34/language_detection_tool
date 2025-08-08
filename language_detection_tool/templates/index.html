@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Language Detection Tool</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            color: #333;
+            padding: 30px;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            width: 450px;
+            margin: auto;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        h2 {
+            text-align: center;
+            color: #2c3e50;
+        }
+        input[type=text], input[type=submit] {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+        input[type=submit] {
+            background: #3498db;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        input[type=submit]:hover {
+            background: #2980b9;
+        }
+        .result {
+            font-weight: bold;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>Language Detection Tool</h2>
+    {% if message %}
+        <p style="color: red;">{{ message }}</p>
+    {% endif %}
+    {% if ask_input %}
+        <form action="/submit" method="post">
+            <input type="hidden" name="sentence" value="{{ sentence }}">
+            <label>Please enter the correct language for:</label><br>
+            <strong>"{{ sentence }}"</strong>
+            <input type="text" name="correct_language" placeholder="Enter language..." required>
+            <input type="submit" value="Submit">
+        </form>
+    {% else %}
+        <form method="post">
+            <input type="text" name="sentence" placeholder="Enter sentence..." required>
+            <input type="submit" value="Detect Language">
+        </form>
+
+        {% if predicted %}
+            <div class="result">
+                Detected Language: <span style="color: green;">{{ predicted }}</span>
+            </div>
+        {% endif %}
+    {% endif %}
+</div>
+</body>
+</html>
